@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>1v1 Tactical Custom Arena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.is.com)" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;7&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="appShell" class="app-shell">
+    <header class="top-hud">
+      <div class="hud-group player-hud">
+        <div class="combatant-badge p1-badge">YOU</div>
+        <div class="vitals">
+          <div class="bar-label-row">
+            <span class="hud-label">HP</span>
+            <span id="p1HpText" class="mono-val">100</span>
+          </div>
+          <div class="health-track">
+            <div id="p1HpFill" class="health-fill p1-fill"></div>
+          </div>
+          <div class="sub-stats">
+            <span id="p1AmmoText" class="mono-val">30 / 30</span>
+            <span id="reloadStatus" class="reload-tag">READY</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div class="room-code-pill">
+          <span>ROOM</span>
+          <strong id="hudRoomCode" class="mono-val">1V1-842</strong>
+        </div>
+        <div class="score-board">
+          <span id="p1Score" class="score-num p1-text">0</span>
+          <span class="round-info">ROUND <span id="roundNumber" class="mono-val">1</span></span>
+          <span id="p2Score" class="score-num p2-text">0</span>
+        </div>
+      </div>
+
+      <div class="hud-group enemy-hud">
+        <div class="vitals align-right">
+          <div class="bar-label-row">
+            <span id="p2HpText" class="mono-val">100</span>
+            <span class="hud-label">RIVAL</span>
+          </div>
+          <div class="health-track">
+            <div id="p2HpFill" class="health-fill p2-fill"></div>
+          </div>
+          <div class="sub-stats justify-end">
+            <span id="modeBadge" class="mode-tag">UNLIMITED AMMO</span>
+          </div>
+        </div>
+        <div class="combatant-badge p2-badge">1V1</div>
+        <div class="hud-actions">
+          <button id="soundToggleBtn" type="button" class="icon-btn" aria-label="Toggle Sound">
+            <svg id="soundIconOn" class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <svg id="soundIconOff" class="svg-icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+          </button>
+          <button id="openLobbyBtn" type="button" class="icon-btn" aria-label="Custom Room Settings">
+            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="arenaContainer" class="arena-container">
+      <canvas id="gameCanvas" class="game-canvas"></canvas>
+
+      <div id="roundBanner" class="round-banner hidden">
+        <div class="banner-card">
+          <p id="bannerSubtitle" class="banner-sub">ROUND 1 COMPLETE</p>
+          <h2 id="bannerTitle" class="banner-title">YOU WON THE ROUND</h2>
+          <button id="nextRoundBtn" type="button" class="btn-primary">NEXT ROUND</button>
+        </div>
+      </div>
+
+      <div id="lobbyOverlay" class="lobby-overlay">
+        <div class="lobby-card">
+          <div class="lobby-header">
+            <div>
+              <span class="eyebrow">CUSTOM ROOM LOBBY</span>
+              <h1 class="lobby-title">1v1 Duel Setup</h1>
+            </div>
+            <div class="room-badge-box">
+              <span class="mini-label">ROOM CODE</span>
+              <strong id="lobbyRoomCode" class="mono-val">1V1-842</strong>
+            </div>
+          </div>
+
+          <div class="settings-grid">
+            <div class="setting-field">
+              <label for="winRoundsSelect" class="field-label">Rounds to Win</label>
+              <select id="winRoundsSelect" class="field-input">
+                <option value="3">Best of 5 (First to 3)</option>
+                <option value="5" selected>First to 5 Rounds</option>
+                <option value="7">First to 7 Rounds</option>
+              </select>
+            </div>
+
+            <div class="setting-field">
+              <label for="arenaThemeSelect" class="field-label">Arena Layout</label>
+              <select id="arenaThemeSelect" class="field-input">
+                <option value="bunker" selected>Bunker Compound</option>
+                <option value="courtyard">Crossfire Courtyard</option>
+                <option value="outpost">Desert Outpost</option>
+              </select>
+            </div>
+
+            <div class="setting-field">
+              <label for="ammoModeSelect" class="field-label">Ammo Rule</label>
+              <select id="ammoModeSelect" class="field-input">
+                <option value="unlimited" selected>Unlimited Ammo (Custom Style)</option>
+                <option value="limited">Limited Magazine (30 Rounds)</option>
+              </select>
+            </div>
+
+            <div class="setting-field">
+              <label for="rivalSkillSelect" class="field-label">Rival Intensity</label>
+              <select id="rivalSkillSelect" class="field-input">
+                <option value="casual">Casual Practice</option>
+                <option value="tactical" selected>Tactical 1v1</option>
+                <option value="pro">Pro Rush</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="controls-guide">
+            <div class="guide-item">
+              <span class="guide-title">Desktop Controls</span>
+              <span class="guide-desc">WASD / Arrows Move, Mouse Aim & Click Fire, R Reload</span>
+            </div>
+            <div class="guide-item">
+              <span class="guide-title">Mobile Controls</span>
+              <span class="guide-desc">Left Pad Move, Right Buttons Fire / Dash / Reload</span>
+            </div>
+          </div>
+
+          <div class="lobby-footer">
+            <button id="newRoomCodeBtn" type="button" class="btn-secondary">NEW ROOM CODE</button>
+            <button id="startMatchBtn" type="button" class="btn-primary">START 1V1 MATCH</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="touchControls" class="touch-controls">
+        <div id="moveStickZone" class="stick-zone">
+          <div id="moveStickBase" class="stick-base">
+            <div id="moveStickKnob" class="stick-knob"></div>
+          </div>
+        </div>
+
+        <div class="action-pad">
+          <button id="dashBtn" type="button" class="pad-btn secondary-pad">DASH</button>
+          <button id="reloadBtn" type="button" class="pad-btn secondary-pad">RELOAD</button>
+          <button id="fireBtn" type="button" class="pad-btn fire-pad">FIRE</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+              </html>
